@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مدیریت نمونه‌کارها | مهسا</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            background: #fff0f6;
+            padding: 30px;
+            text-align: center;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+        }
+        h1 { color: #c04482; }
+        input, button {
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #e8a4c5;
+            border-radius: 8px;
+        }
+        button {
+            background: #c04482;
+            color: white;
+            cursor: pointer;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .photo {
+            width: 220px;
+            padding: 10px;
+            border: 1px solid #f1c4d9;
+            border-radius: 12px;
+        }
+        .photo img {
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌸 مدیریت نمونه‌کارهای مهسا</h1>
+
+    <h3>افزودن عکس جدید</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" required>
+        <input type="text" name="description" placeholder="توضیح عکس">
+        <button type="submit">آپلود عکس</button>
+    </form>
+
+    <h3>عکس‌های ثبت‌شده</h3>
+    <div class="gallery">
+        {% for photo in photos %}
+        <div class="photo">
+            <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}">
+            <p>{{ photo.description }}</p>
+            <form method="POST" action="{{ url_for('delete_gallery_photo', photo_id=photo.id) }}">
+                <button type="submit">حذف عکس</button>
+            </form>
+        </div>
+        {% else %}
+        <p>هنوز عکسی ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+
+    <p><a href="/admin">بازگشت به پنل مدیریت</a></p>
+</div>
+</body>
+</html>

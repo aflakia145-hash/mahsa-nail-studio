@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت خدمات مهسا</title>
+<style>
+body {
+    font-family: Tahoma, sans-serif;
+    background: #fff0f5;
+    color: #66394e;
+    padding: 20px;
+}
+.container {
+    max-width: 750px;
+    margin: 30px auto;
+}
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px #d98ba533;
+}
+input, textarea {
+    width: 95%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #e8b5ca;
+    border-radius: 9px;
+}
+button, .delete {
+    background: #c66b91;
+    color: white;
+    border: 0;
+    padding: 11px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.delete { background: #a94465; }
+h1, h2 { color: #b45b83; }
+.service {
+    border-bottom: 1px solid #f0d5e0;
+    padding: 12px 0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🌸 مدیریت خدمات سالن مهسا</h1>
+
+<div class="card">
+<h2>افزودن خدمت جدید</h2>
+<form method="POST">
+    <input name="name" placeholder="نام خدمت" required>
+    <input name="price" type="number" min="0" placeholder="قیمت به تومان" required>
+    <textarea name="description" placeholder="توضیحات خدمت"></textarea>
+    <button type="submit">ثبت خدمت</button>
+</form>
+</div>
+
+<div class="card">
+<h2>خدمات ثبت‌شده</h2>
+
+{% for service in services %}
+<div class="service">
+    <h3>{{ service.name }}</h3>
+    <p>قیمت: {{ "{:,}".format(service.price) }} تومان</p>
+    <p>{{ service.description or "" }}</p>
+    <a class="delete" href="/admin/services/delete/{{ service.id }}"
+       onclick="return confirm('این خدمت حذف شود؟')">حذف خدمت</a>
+</div>
+{% else %}
+<p>هنوز خدمتی ثبت نشده است.</p>
+{% endfor %}
+
+</div>
+
+<a href="/admin">بازگشت به پنل مدیریت</a>
+
+</div>
+</body>
+</html>

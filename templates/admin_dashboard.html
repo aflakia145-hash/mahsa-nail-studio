@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت مهسا</title>
+<style>
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: #fff3f7;
+    color: #66394e;
+}
+header {
+    background: #c66b91;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px #d98ba533;
+}
+a {
+    display: inline-block;
+    background: #c66b91;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>🌸 پنل مدیریت مهسا</h1>
+    <p>مدیریت سالن زیبایی Mahsa Nail Studio</p>
+</header>
+<main>
+    <div class="card">
+    <h2>رزروهای مشتریان</h2>
+
+    {% if bookings %}
+        {% for booking in bookings %}
+
+            <div style="
+                padding: 15px;
+                margin: 10px 0;
+                border-radius: 10px;
+                {% if booking.status == 'تأیید شده' %}
+                    background-color: #d4edda;
+                    border: 2px solid #28a745;
+                {% elif booking.status == 'رد شده' %}
+                    background-color: #f8d7da;
+                    border: 2px solid #dc3545;
+                {% else %}
+                    background-color: #fff3cd;
+                    border: 2px solid #ffc107;
+                {% endif %}
+            ">
+
+                <p>
+                    مشتری: {{ booking.customer }} |
+                    تلفن: {{ booking.phone }} |
+                    خدمت: {{ booking.service }} |
+                    تاریخ: {{ booking.date }} |
+                    وضعیت: <strong>{{ booking.status }}</strong>
+                </p>
+
+                <form method="POST" action="/admin/booking/{{ booking.id }}/confirm" style="display:inline-block;">
+                    <button type="submit">تأیید رزرو</button>
+                </form>
+
+                <form method="POST" action="/admin/booking/{{ booking.id }}/reject" style="display:inline-block;">
+                    <button type="submit">رد رزرو</button>
+                </form>
+
+                {% if booking.status == 'رد شده' %}
+                    <form method="POST" action="/admin/booking/{{ booking.id }}/delete" style="display:inline-block;" onsubmit="return confirm('آیا مطمئنی که می‌خواهی این رزرو را حذف کنی؟');">
+                        <button type="submit" style="background-color:#dc3545; color:white;">حذف رزرو 🗑️</button>
+                    </form>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+    {% else %}
+        <p>هنوز رزروی ثبت نشده است.</p>
+    {% endif %}
+</div>
+    </div>
+    <div class="card">
+        <h2>تنظیمات سالن</h2>
+<a href="/admin/services">🌸 مدیریت خدمات و قیمت‌ها</a>
+<a href="/admin/gallery">🌸 مدیریت تصاویر و نمونه‌کارها</a>
+<a href="/admin/salon">🌸 مدیریت اطلاعات سالن</a>
+        <p>در مراحل بعدی مدیریت قیمت‌ها، خدمات و تصاویر را اضافه می‌کنیم.</p>
+    </div>
+    <a href="/admin/logout">خروج از پنل</a>
+</main>
+</body>
+</html>

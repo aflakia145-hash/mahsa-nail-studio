@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>رزرو آنلاین مهسا</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            background: #fff0f6;
+            padding: 25px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+        }
+        h1 {
+            color: #c04482;
+            text-align: center;
+        }
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 10px 0 18px;
+            border: 1px solid #e8a4c5;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #c04482;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+        .success {
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌸 رزرو آنلاین سالن مهسا</h1>
+
+    {% if success %}
+        <p class="success">درخواست رزرو شما با موفقیت ثبت شد.</p>
+        <a href="/">بازگشت به سایت</a>
+    {% else %}
+        <form method="POST">
+            <label>نام و نام خانوادگی</label>
+            <input type="text" name="customer" required>
+
+            <label>شماره تماس</label>
+            <input type="tel" name="phone" required>
+
+            <label>خدمت موردنظر</label>
+            <select name="service" required>
+                <option value="">انتخاب خدمت</option>
+                <option value="کاشت ناخن">کاشت ناخن</option>
+                <option value="ترمیم ناخن">ترمیم ناخن</option>
+                <option value="ژلیش">ژلیش</option>
+                <option value="طراحی ناخن">طراحی ناخن</option>
+            </select>
+
+            <label>تاریخ و ساعت پیشنهادی</label>
+            <input type="datetime-local" name="date" required>
+
+            <button type="submit">ثبت درخواست رزرو</button>
+        </form>
+    {% endif %}
+</div>
+</body>
+</html>

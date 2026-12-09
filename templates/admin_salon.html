@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اطلاعات سالن مهسا</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            background: #fff0f6;
+            padding: 30px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+        }
+        h1 {
+            color: #c04482;
+            text-align: center;
+        }
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #e8a4c5;
+            border-radius: 8px;
+            font-family: Tahoma;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #c04482;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌸 اطلاعات سالن مهسا</h1>
+
+    <form method="POST">
+        <label>شماره تماس</label>
+        <input type="text" name="phone" value="{{ info.phone or '' }}">
+
+        <label>آدرس سالن</label>
+        <textarea name="address">{{ info.address or '' }}</textarea>
+
+        <label>آیدی اینستاگرام</label>
+        <input type="text" name="instagram" value="{{ info.instagram or '' }}">
+
+        <label>ساعات کاری</label>
+        <input type="text" name="working_hours" value="{{ info.working_hours or '' }}">
+
+        <label>درباره سالن</label>
+        <textarea name="about">{{ info.about or '' }}</textarea>
+
+        <button type="submit">ذخیره اطلاعات</button>
+    </form>
+
+    <p style="text-align:center">
+        <a href="/admin">بازگشت به پنل مدیریت</a>
+    </p>
+</div>
+</body>
+</html>
